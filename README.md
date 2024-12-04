@@ -9,8 +9,11 @@ VCU迭代开发区
 #### 使用说明
 
 1.  新建项目使用 orphan 分支 ：例如新建一个“P24120401BY”项目  " git checkout --orphan P24120401BY " 
-2.  新项目内写好详细的需求及改程序的功能
-3.  每一次修改给出原因
+2.  git add .
+3.  git commit -m "新项目xxx"
+4.  修改完毕后同步到远端 ：git push origin 分支名（P24120401BY）
+5. 与远端同步： git fetch
+6. git教程 https://liaoxuefeng.com/books/git/introduction/index.html
 
 #### 参与贡献
 
