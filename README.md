@@ -12,7 +12,9 @@ VCU迭代开发区
 2.  git add .
 3.  git commit -m "新项目xxx"
 4.  修改完毕后同步到远端 ：git push origin 分支名（P24120401BY）
-5. 与远端同步： git fetch
+5. 与远端同步： 
+*    git fetch 
+*  git pull
 6. git教程 https://liaoxuefeng.com/books/git/introduction/index.html
 
 #### 参与贡献
