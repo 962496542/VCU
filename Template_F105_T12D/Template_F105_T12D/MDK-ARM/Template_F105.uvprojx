@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F105xC</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../Core/App</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../Core/App;..\Core\Bsp</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -644,6 +644,96 @@
               <FileName>firmware.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Core\App\firmware.c</FilePath>
+            </File>
+            <File>
+              <FileName>Feedback_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\App\Feedback_task.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Bsp</GroupName>
+          <Files>
+            <File>
+              <FileName>bsp_adcu_mode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_adcu_mode.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_asm_brake.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_asm_brake.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_awk_rc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_awk_rc.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_brt_distance.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_brt_distance.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_by_relay.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_by_relay.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_gl_brake.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_gl_brake.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_gl_steering.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_gl_steering.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_hc_coulombmeter.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_hc_coulombmeter.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_hg_driver.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_hg_driver.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_jjld_battery.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_jjld_battery.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_np_driver.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_np_driver.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_tools.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_tools.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_tsy_brake.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_tsy_brake.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_zdw_brake.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_zdw_brake.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_zs_adc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_zs_adc.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_zs_relay.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Bsp\bsp_zs_relay.c</FilePath>
             </File>
           </Files>
         </Group>

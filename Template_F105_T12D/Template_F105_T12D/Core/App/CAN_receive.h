@@ -3,7 +3,7 @@
   * @file       can_receive.c/h
   * @brief      there is CAN interrupt function  to receive motor data,
   *             and CAN send function to send motor current to control motor.
-  *             ÕâÀïÊÇCANÖĞ¶Ï½ÓÊÕº¯Êı£¬½ÓÊÕµç»úÊı¾İ,CAN·¢ËÍº¯Êı·¢ËÍµç»úµçÁ÷¿ØÖÆµç»ú.
+  *             ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½CANï¿½Ğ¶Ï½ï¿½ï¿½Õºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½,CANï¿½ï¿½ï¿½Íºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Íµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½.
   * @note       
   * @history
   *  Version    Date            Author          Modification
@@ -62,7 +62,7 @@ typedef struct
     int16_t current;
     uint8_t temperate;
     int16_t last_current;
-		uint16_t err;     // ´íÎó±êÖ¾Î»
+		uint16_t err;     // ï¿½ï¿½ï¿½ï¿½ï¿½Ö¾Î»
 		uint8_t state;   	//×´Ì¬
 	  int16_t angle;
 		uint8_t braking_force;
@@ -72,15 +72,15 @@ typedef struct
 
 typedef enum
 {
-    AJN_Motor_flag_1 = 0,  // °²½İÄÜÇı¶¯Æ÷ 1
-	  AJN_Motor_flag_2,      // °²½İÄÜÇı¶¯Æ÷ 2
-    AJN_Motor_flag_3,			 // °²½İÄÜÇı¶¯Æ÷ 3
-	  GL_Steer_flag_1,       // ¹«Â·×ªÏò1
-    GL_Steer_flag_2,       // ¹«Â·×ªÏò2
-		GL_Brake_flag,         // ¹«Â·ÖÆ¶¯
-		HG_Motor_flag_1,			 // º£¸ñÇı¶¯Æ÷ 1
-		HG_Motor_flag_2,       // º£¸ñÇı¶¯Æ÷ 2
-		HG_Motor_flag_3,       // º£¸ñÇı¶¯Æ÷ 3
+    AJN_Motor_flag_1 = 0,  // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 1
+	  AJN_Motor_flag_2,      // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 2
+    AJN_Motor_flag_3,			 // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 3
+	  GL_Steer_flag_1,       // ï¿½ï¿½Â·×ªï¿½ï¿½1
+    GL_Steer_flag_2,       // ï¿½ï¿½Â·×ªï¿½ï¿½2
+		GL_Brake_flag,         // ï¿½ï¿½Â·ï¿½Æ¶ï¿½
+		HG_Motor_flag_1,			 // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 1
+		HG_Motor_flag_2,       // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 2
+		HG_Motor_flag_3,       // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 3
 	
 	  NAME_LIST_LENGHT,
 	
@@ -98,6 +98,64 @@ typedef  struct
 
 } RCU_ctrl_t;
 
+
+typedef struct
+{
+  int16_t vx_set;         // ç›®æ ‡è½¦é€Ÿ
+  int16_t angle_set;      // è½¬å‘è§’åº¦
+  int16_t brake_set;      // åˆ¹è½¦å‹åŠ›0-8MPa
+  uint8_t brake_enable;   // åˆ¹è½¦ä½¿èƒ½
+  uint8_t low_beam;       // è¿‘å…‰ç¯    Hign_beam è¿œå…‰ç¯
+  uint8_t turn_light;     // è½¬å‘ç¯
+  uint8_t horn;           // å–‡å­
+  uint8_t gear;           // æ¡£ä½
+  uint8_t hazard_lights;  // åŒé—ªç¯
+  uint8_t contour_light;  // è½®å»“ç¯
+  uint8_t en_status;      // ä½¿èƒ½çŠ¶æ€
+  uint8_t stop;           // æ€¥åœ
+  uint8_t power_switch;   // åŠ¨åŠ›ç”µæ± å¼€å…³
+
+} ADCU_ctrl_t;
+  /**
+ * @brief VCUçŠ¶æ€ç»“æ„ä½“
+ *
+ * å­˜å‚¨è½¦è¾†æ§åˆ¶å•å…ƒçš„çŠ¶æ€ä¿¡æ¯
+ */
+typedef struct
+{
+  uint8_t vcu_status;   // è½¦è¾†çŠ¶æ€
+  uint8_t fault_status; // æ•…éšœçŠ¶æ€
+  uint8_t fault_level;  // æ•…éšœçº§åˆ«
+  uint8_t vcu_ready;    // å°±ç»ªçŠ¶æ€
+  uint8_t vcu_selfchk;  // VCUè‡ªæ£€çŠ¶æ€
+  uint8_t mode;         // è½¦è¾†å½“å‰æ¨¡å¼çŠ¶æ€
+  uint8_t online;       // è½¦è½½ç»„ä»¶åœ¨çº¿çŠ¶æ€
+  uint8_t rlerr;        // å·¦åç”µæœºæ•…éšœç 
+  uint8_t rrerr;        // å³åç”µæœºæ•…éšœç 
+  uint8_t flerr;        // å·¦å‰ç”µæœºæ•…éšœç 
+  uint8_t frerr;        // å³å‰ç”µæœºæ•…éšœç 
+  uint8_t bmserr;       // ç”µæ± ç®¡ç†ç³»ç»Ÿæ•…éšœç 
+
+} VCU_Status;
+
+/**
+ * @brief VCUåŸºæœ¬ä¿¡æ¯ç»“æ„ä½“
+ *
+ * å­˜å‚¨è½¦è¾†çš„åŸºæœ¬è¿è¡Œä¿¡æ¯
+ */
+typedef struct
+{
+  uint16_t vx;      // çº¿é€Ÿåº¦
+  uint16_t wz;      // è§’é€Ÿåº¦
+  uint16_t soc;     // ç”µæ± å‰©ä½™ç”µé‡
+  uint16_t current; // ç”µæµ
+  uint8_t vol;      // ç”µå‹
+  uint8_t vxV;      // çº¿é€Ÿåº¦æœ‰æ•ˆæ€§
+  uint8_t volV;     // ç”µå‹æœ‰æ•ˆæ€§
+  
+} VCU_Info;
+
+
   
 /**
   * @brief          Return to the data pointer of Angenen drive motor 1
@@ -105,9 +163,9 @@ typedef  struct
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»Ø°²½İÄÜÇı¶¯µç»ú1 Êı¾İÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½Ø°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1 ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊı¾İÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 extern const motor_measure_t *get_drive_motor_1_measure_point(void);
 
@@ -117,9 +175,9 @@ extern const motor_measure_t *get_drive_motor_1_measure_point(void);
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»Ø°²½İÄÜÇı¶¯µç»ú2 Êı¾İÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½Ø°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½2 ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊı¾İÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 extern const motor_measure_t *get_drive_motor_2_measure_point(void);
 
@@ -129,9 +187,9 @@ extern const motor_measure_t *get_drive_motor_2_measure_point(void);
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»ØÖĞ¹ú¹«Â·×ªÏòµç»ú1Êı¾İÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¹ï¿½ï¿½ï¿½Â·×ªï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊı¾İÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 extern const motor_measure_t *get_steering_motor_1_measure_point(void);
 
@@ -141,9 +199,9 @@ extern const motor_measure_t *get_steering_motor_1_measure_point(void);
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»ØÖĞ¹ú¹«Â·×ªÏòµç»ú2Êı¾İÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¹ï¿½ï¿½ï¿½Â·×ªï¿½ï¿½ï¿½ï¿½2ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊı¾İÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 extern const motor_measure_t *get_steering_motor_2_measure_point(void);
 
@@ -153,9 +211,9 @@ extern const motor_measure_t *get_steering_motor_2_measure_point(void);
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»ØÖĞ¹ú¹«Â·ÖÆ¶¯µç»úÊı¾İÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¹ï¿½ï¿½ï¿½Â·ï¿½Æ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊı¾İÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 extern const motor_measure_t *get_brake_motor_measure_point(void);
 

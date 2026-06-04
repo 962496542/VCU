@@ -1,44 +1,25 @@
-/**
-  ****************************(C) COPYRIGHT 2016 DJI****************************
-  * @file       remote_control.c/h
-  * @brief      Ò£¿ØÆ÷´¦Àí£¬Ò£¿ØÆ÷ÊÇÍ¨¹ıÀàËÆSBUSµÄĞ­Òé´«Êä£¬ÀûÓÃDMA´«Êä·½Ê½½ÚÔ¼CPU
-  *             ×ÊÔ´£¬ÀûÓÃ´®¿Ú¿ÕÏĞÖĞ¶ÏÀ´À­Æğ´¦Àíº¯Êı£¬Í¬Ê±Ìá¹©Ò»Ğ©µôÏßÖØÆôDMA£¬´®¿Ú
-  *             µÄ·½Ê½±£Ö¤ÈÈ²å°ÎµÄÎÈ¶¨ĞÔ¡£
-  * @note       
-  * @history
-  *  Version    Date            Author          Modification
-  *  V1.0.0     Dec-26-2018     RM              1. done
-  *  V1.0.0     Nov-11-2019     RM              1. support development board tpye c
-  *
-  @verbatim
-  ==============================================================================
-
-  ==============================================================================
-  @endverbatim
-  ****************************(C) COPYRIGHT 2022 ¿µÎÖÈğ****************************
-  */
-
 #ifndef REMOTE_CONTROL_H
 #define REMOTE_CONTROL_H
 #include "main.h"
-#include "Template.h"
 
+//#define _IBUS 1	//è‹¥è¦ä½¿ç”¨IBUSåè®®ï¼Œè¯·å®šä¹‰_IBUSå®
+					
 
-//#define _IBUS 1							//Èç¹ûĞèÒªÊ¹ÓÃ¸»Ë¹Ò£¿ØÆ÷IBUSĞ­Òé£¬ĞèÒª°ÑÕâ¸ö×¢ÊÍ´ò¿ª
-
-
+/*
+*  é¥æ§å™¨å‹å·æšä¸¾ç±»å‹å®šä¹‰
+*/
 typedef enum
 {
-	RC_FS_SBUS = 0,			//¸»Ë¹Ò£¿ØÆ÷
-	RC_H16_SBUS,				//H16Ò£¿ØÆ÷
-	RC_MK32_SBUS,				//MK32Ò£¿ØÆ÷
-	RC_OWK_SBUS,				//°ÂÎ¬¿ËÒ£¿ØÆ÷
-	RC_G30_SBUS,				//G30Ò£¿ØÆ÷
-	RC_T12D_SBUS,				//T12DÒ£¿ØÆ÷
-}RC_model_e;			//Ò£¿ØÆ÷ĞÍºÅ
+	RC_FS_SBUS = 0,			
+	RC_H16_SBUS,				
+	RC_MK32_SBUS,				
+	RC_OWK_SBUS,				
+	RC_G30_SBUS,				
+	RC_T12D_SBUS,		
 
-/****×Ô¶¨ÒåÒ£¿ØÆ÷µÄÖµ¶ÔÓ¦ÏÂ·½Ã¶¾ÙÀàĞÍµÄÖµrc_model£¨0--RC_FS_SBUS£»1--RC_H16_SBUS£»2--RC_MK32_SBUS£»3--RC_OWK_SBUS£»4--RC_G30_SBUS£©****/
-#define rc_model_user RC_T12D_SBUS				//ĞèÒªÌí¼ÓĞÂÒ£¿ØÆ÷ÔÚÏÂ·½Ã¶¾ÙÖĞÌí¼Ó£¬²¢ÔÚÕâÀïĞŞ¸Ä¶ÔÓ¦µÄÖµ
+}RC_model_e;			
+
+#define rc_model_user RC_T12D_SBUS	//é¥æ§å™¨å‹å·æšä¸¾ç±»å‹å˜é‡å®šä¹‰ï¼Œè¯·æ ¹æ®å®é™…ä½¿ç”¨çš„é¥æ§å™¨å‹å·é€‰æ‹©å¯¹åº”çš„æšä¸¾å€¼				
 
 
 #define SBUS_RX_BUF_NUM 36u
@@ -56,7 +37,7 @@ typedef enum
 #define RC_CH_VALUE_MAX         ((uint16_t)1684)
 
 
-/* -----------------------T12DÒ£¿ØÆ÷SBUSÔ­Ê¼ÖµÓ³Éä----------------------------- */
+/* -----------------------T12D åŸå§‹æ•°æ®æ˜ å°„----------------------------- */
 #define T12D_RC_CH_VALUE_MIN         ((uint16_t)326)
 #define T12D_RC_CH_VALUE_OFFSET      ((uint16_t)992)
 #define T12D_RC_CH_VALUE_MAX         ((uint16_t)1659)
@@ -76,13 +57,12 @@ typedef enum
 
 typedef __packed struct
 {
-		RC_model_e rc_model;		// Ò£¿ØÆ÷ĞÍºÅ½á¹¹Ìå
-
+	RC_model_e rc_model;		
         __packed struct
         {
                 int16_t ch[8];
                 int16_t s[6];
-								int16_t var[4];
+		int16_t var[4];
         } rc;
         __packed struct
         {
@@ -96,15 +76,15 @@ typedef __packed struct
         {
                 uint16_t v;
         } key;
-				__packed struct
+	__packed struct
         {
                 int16_t rpm;
-					      int16_t angle;
-								uint8_t barke;
-								uint8_t gear;
-								uint8_t flag;
-								uint8_t Switch;
-								uint32_t	time;
+	        int16_t angle;
+		uint8_t barke;
+		uint8_t gear;
+		uint8_t flag;
+		uint8_t Switch;
+		uint32_t time;
         } ipc;
 				
 
@@ -116,7 +96,7 @@ typedef __packed struct
         {
                 int16_t a[4];
                 int16_t b[4];
-								int16_t v[2];
+		int16_t v[2];
         } rc;
         __packed struct
         {

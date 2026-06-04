@@ -1,7 +1,7 @@
 /**
   ****************************(C) COPYRIGHT 2019 DJI****************************
   * @file       Template.c/h
-  * @brief      RM referee system data solve. RM²ÃÅÐÏµÍ³Êý¾Ý´¦Àí
+  * @brief      RM referee system data solve. RMï¿½ï¿½ï¿½ï¿½ÏµÍ³ï¿½ï¿½ï¿½Ý´ï¿½ï¿½ï¿½
   * @note       
   * @history
   *  Version    Date            Author          Modification
@@ -28,39 +28,39 @@
 #define CAN1_flag  1
 #define CAN2_flag  1
 	
-#define UART2_Debugg_flag  0  //Ä¬ÈÏÊä³öµ÷ÊÔÐÅÏ¢
+#define UART2_Debugg_flag  0  //Ä¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
 #if UART2_Debugg_flag == 0
-	#define UART2_flag     1 //ÆÕÍ¨´®¿ÚÊ¹ÓÃ
+	#define UART2_flag     1 //ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½
 #endif
 
-// ÊÇ·ñ´ò¿ªRS485 ¹¦ÄÜ
+// ï¿½Ç·ï¿½ï¿½RS485 ï¿½ï¿½ï¿½ï¿½
 #define UART3_RS485_flag  0
 
-#define SWITCH_1_flag   1	  // 12VÊä³ö¿ª¹Ø1  0Îª²»Êä³ö £¬1ÎªÊä³ö12v
-#define SWITCH_2_flag		1	  // 12VÊä³ö¿ª¹Ø2
-#define SWITCH_3_flag		1	 	// 12VÊä³ö¿ª¹Ø3
-#define SWITCH_4_flag   1	  // 12VÊä³ö¿ª¹Ø4
-#define SWITCH_5_flag   0	  // 12VÊä³ö¿ª¹Ø5
-#define SWITCH_6_flag 	0	  // 12VÊä³ö¿ª¹Ø6
+#define SWITCH_1_flag   1	  // 12Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1  0Îªï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½1Îªï¿½ï¿½ï¿½12v
+#define SWITCH_2_flag		1	  // 12Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½2
+#define SWITCH_3_flag		1	 	// 12Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½3
+#define SWITCH_4_flag   1	  // 12Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½4
+#define SWITCH_5_flag   0	  // 12Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½5
+#define SWITCH_6_flag 	0	  // 12Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½6
 
-#define CAN1_BAUD   8  // CAN²¨ÌØÂÊ   16:250   8:500  4:1000 
-#define CAN2_BAUD   8  // CAN²¨ÌØÂÊ   16:250   8:500  4:1000 
+#define CAN1_BAUD   8  // CANï¿½ï¿½ï¿½ï¿½ï¿½ï¿½   16:250   8:500  4:1000 
+#define CAN2_BAUD   8  // CANï¿½ï¿½ï¿½ï¿½ï¿½ï¿½   16:250   8:500  4:1000 
 
-#define UART2_Baud   9600   // ´®¿Ú²¨ÌØÂÊ
-#define UART3_Baud   115200   // ´®¿Ú²¨ÌØÂÊ
+#define UART2_Baud   9600   // ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½
+#define UART3_Baud   115200   // ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½
 
-//***********************Ò£¿ØÊä³ö×î´óÖµ*****************************
-#define RPM_MAX   6000     // Êä³ö×î´ó×ªËÙ
-#define ANGLE_MAX   720     // Êä³ö×î´ó½Ç¶È
-#define BRAKE_MAX   120     // Êä³ö×î´óÖÆ¶¯Ñ¹Á¦
+//***********************Ò£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ*****************************
+#define RPM_MAX   6000     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½
+#define ANGLE_MAX   720     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¶ï¿½
+#define BRAKE_MAX   120     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ¶ï¿½Ñ¹ï¿½ï¿½
 
 
-//#define _IBUS 1 //Ò£¿ØÊ¹ÓÃµÄÍ¨Ñ¶Ð­Òé£º¶¨ÒåÎªIBUS £¬×¢ÊÍÎª SBUSÐ­Òé
+//#define _IBUS 1 //Ò£ï¿½ï¿½Ê¹ï¿½Ãµï¿½Í¨Ñ¶Ð­ï¿½é£ºï¿½ï¿½ï¿½ï¿½ÎªIBUS ï¿½ï¿½×¢ï¿½ï¿½Îª SBUSÐ­ï¿½ï¿½
 
 
 //***********************DEBUGG************************************
-#define RC_DEBUGG 0  // Ò£¿ØÐÅÏ¢
-#define PC_DEBUGG 0  //  ÉÏÎ»»úÐÅÏ¢
+#define RC_DEBUGG 0  // Ò£ï¿½ï¿½ï¿½ï¿½Ï¢
+#define PC_DEBUGG 0  //  ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½Ï¢
 
 //*************************chaiss*************************************
 #define Streer_GL_num 1

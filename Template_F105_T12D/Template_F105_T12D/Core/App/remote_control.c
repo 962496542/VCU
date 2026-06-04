@@ -1,9 +1,9 @@
 /**
-  ****************************(C) COPYRIGHT 2022 ¿µÎÖÈð****************************
+  ****************************(C) COPYRIGHT 2022 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½****************************
   * @file       remote_control.c/h
-  * @brief      Ò£¿ØÆ÷´¦Àí£¬Ò£¿ØÆ÷ÊÇÍ¨¹ýÀàËÆSBUSµÄÐ­Òé´«Êä£¬ÀûÓÃDMA´«Êä·½Ê½½ÚÔ¼CPU
-  *             ×ÊÔ´£¬ÀûÓÃ´®¿Ú¿ÕÏÐÖÐ¶ÏÀ´À­Æð´¦Àíº¯Êý£¬Í¬Ê±Ìá¹©Ò»Ð©µôÏßÖØÆôDMA£¬´®¿Ú
-  *             µÄ·½Ê½±£Ö¤ÈÈ²å°ÎµÄÎÈ¶¨ÐÔ¡£
+  * @brief      Ò£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½SBUSï¿½ï¿½Ð­ï¿½é´«ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½DMAï¿½ï¿½ï¿½ä·½Ê½ï¿½ï¿½Ô¼CPU
+  *             ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½ï¿½Ã´ï¿½ï¿½Ú¿ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¬Ê±ï¿½á¹©Ò»Ð©ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½DMAï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+  *             ï¿½Ä·ï¿½Ê½ï¿½ï¿½Ö¤ï¿½È²ï¿½Îµï¿½ï¿½È¶ï¿½ï¿½Ô¡ï¿½
   * @note       
   * @history
   *  Version    Date            Author          Modification
@@ -14,7 +14,7 @@
 
   ==============================================================================
   @endverbatim
-  ****************************(C) COPYRIGHT 2022 ¿µÎÖÈð****************************
+  ****************************(C) COPYRIGHT 2022 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½****************************
   */
 
 #include "remote_control.h"
@@ -23,7 +23,7 @@
 #include "string.h"
 #include "detect_task.h"
 
-//Ò£¿ØÆ÷³ö´íÊý¾ÝÉÏÏÞ
+//Ò£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 #define RC_CHANNAL_ERROR_VALUE 1800
 
 extern UART_HandleTypeDef huart1;
@@ -32,7 +32,7 @@ extern DMA_HandleTypeDef hdma_usart1_rx;
 extern UART_HandleTypeDef huart3;
 extern DMA_HandleTypeDef hdma_usart3_rx;
 
-//È¡Õýº¯Êý
+//È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 static int16_t RC_abs(int16_t value);
 static void sbus_to_rc_T12D(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl);
 
@@ -43,9 +43,9 @@ static void sbus_to_rc_T12D(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl
   * @retval         none
   */
 /**
-  * @brief          Ò£¿ØÆ÷Ð­Òé½âÎö
-  * @param[in]      sbus_buf: Ô­ÉúÊý¾ÝÖ¸Õë
-  * @param[out]     rc_ctrl: Ò£¿ØÆ÷Êý¾ÝÖ¸
+  * @brief          Ò£ï¿½ï¿½ï¿½ï¿½Ð­ï¿½ï¿½ï¿½ï¿½ï¿½
+  * @param[in]      sbus_buf: Ô­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
+  * @param[out]     rc_ctrl: Ò£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸
   * @retval         none
   */
 #ifdef _IBUS
@@ -56,11 +56,11 @@ static void sbus_to_rc(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl);
 static void rs485_r(volatile const uint8_t *sbus_buf, RS485_t* rs485_t);
 
 //remote control data 
-//Ò£¿ØÆ÷¿ØÖÆ±äÁ¿
+//Ò£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ±ï¿½ï¿½ï¿½
 RC_ctrl_t rc_ctrl;
 
 RS485_t rs485_t;
-//½ÓÊÕÔ­Ê¼Êý¾Ý£¬Îª18¸ö×Ö½Ú£¬¸øÁË36¸ö×Ö½Ú³¤¶È£¬·ÀÖ¹DMA´«ÊäÔ½½ç
+//ï¿½ï¿½ï¿½ï¿½Ô­Ê¼ï¿½ï¿½ï¿½Ý£ï¿½Îª18ï¿½ï¿½ï¿½Ö½Ú£ï¿½ï¿½ï¿½ï¿½ï¿½36ï¿½ï¿½ï¿½Ö½Ú³ï¿½ï¿½È£ï¿½ï¿½ï¿½Ö¹DMAï¿½ï¿½ï¿½ï¿½Ô½ï¿½ï¿½
 static uint8_t sbus_rx_buf[SBUS_RX_BUF_NUM];
 
 static uint8_t rs485_rx_buf[SBUS_RX_BUF_NUM];
@@ -133,7 +133,7 @@ void RC_restart(uint16_t dma_buf_num)
   * @retval         none
   */
 /**
-  * @brief          Ò£¿ØÆ÷³õÊ¼»¯
+  * @brief          Ò£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
   * @param[in]      none
   * @retval         none
   */
@@ -147,24 +147,24 @@ void RS485_Fun_init(void)
     RS485_Init(rs485_rx_buf, SBUS_RX_BUF_NUM);
 }
 /**
-  * @brief          get remote control data point
+  * @brief          
   * @param[in]      none
-  * @retval         remote control data point
-  */
-/**
-  * @brief          »ñÈ¡Ò£¿ØÆ÷Êý¾ÝÖ¸Õë
-  * @param[in]      none
-  * @retval         Ò£¿ØÆ÷Êý¾ÝÖ¸Õë
+  * @retval         
   */
 const RC_ctrl_t *get_remote_control_point(void)
 {
     return &rc_ctrl;
 }
 
-//ÅÐ¶ÏÒ£¿ØÆ÷Êý¾ÝÊÇ·ñ³ö´í£¬
+
+/**
+  * @brief  æ£€æµ‹é¥æŽ§å™¨æ•°æ®æ˜¯å¦å¼‚å¸¸
+  * @note   æ£€æŸ¥å„ä¸ªé€šé“å€¼æ˜¯å¦è¶…å‡ºæ­£å¸¸èŒƒå›´ï¼Œä»¥åŠå¼€å…³æ˜¯å¦å¤„äºŽæœ‰æ•ˆçŠ¶æ€
+  * @retval 0: æ•°æ®æ­£å¸¸
+  *         1: æ•°æ®å¼‚å¸¸ï¼Œå·²é‡ç½®æ‰€æœ‰æŽ§åˆ¶ä¿¡å·ä¸ºå®‰å…¨å€¼
+  */
 uint8_t RC_data_is_error(void)
 {
-    //Ê¹ÓÃÁËgo toÓï¾ä ·½±ã³ö´íÍ³Ò»´¦ÀíÒ£¿ØÆ÷±äÁ¿Êý¾Ý¹éÁã
     if (RC_abs(rc_ctrl.rc.ch[0]) > RC_CHANNAL_ERROR_VALUE)
     {
         goto error;
@@ -222,22 +222,18 @@ void slove_data_error(void)
 void USART1_IRQHandler(void)
 {
   /* USER CODE BEGIN USART2_IRQn 0 */
-		if(huart1.Instance->SR & UART_FLAG_RXNE)//½ÓÊÕµ½Êý¾Ý
+	if(huart1.Instance->SR & UART_FLAG_RXNE)  //æŽ¥æ”¶æ•°æ®æ ‡å¿—ä½
     {
-        __HAL_UART_CLEAR_PEFLAG(&huart1);
+        __HAL_UART_CLEAR_PEFLAG(&huart1);  //æ¸…é™¤æº¢å‡ºæ ‡å¿—ä½
+
     }
-    else if(USART1->SR & UART_FLAG_IDLE)
+    else if(USART1->SR & UART_FLAG_IDLE)  //ç©ºé—²æ ‡å¿—ä½
     {
-        static uint16_t this_time_rx_len = 0;
-
-        __HAL_UART_CLEAR_PEFLAG(&huart1);
-
-        //disable DMA
-        //Ê§Ð§DMA
-		__HAL_DMA_DISABLE(&hdma_usart1_rx);
-		//get receive data length, length = set_data_length - remain_length
-        //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
-		this_time_rx_len = SBUS_RX_BUF_NUM - hdma_usart1_rx.Instance->CNDTR;
+        static                  uint16_t this_time_rx_len = 0;  //æœ¬æ¬¡æŽ¥æ”¶æ•°æ®é•¿åº¦
+        __HAL_UART_CLEAR_PEFLAG(&huart1);                       //æ¸…é™¤æº¢å‡ºæ ‡å¿—ä½
+        __HAL_DMA_DISABLE      (&hdma_usart1_rx);               //å¤±èƒ½DMA
+        
+		this_time_rx_len = SBUS_RX_BUF_NUM - hdma_usart1_rx.Instance->CNDTR;//èŽ·å–æŽ¥æ”¶æ•°æ®é•¿åº¦, é•¿åº¦ = è®¾ç½®æ•°æ®é•¿åº¦ - å‰©ä½™é•¿åº¦
 		if(this_time_rx_len == RC_FRAME_LENGTH)
 		{
 			#ifdef _IBUS
@@ -245,18 +241,14 @@ void USART1_IRQHandler(void)
 			#else  
 				sbus_to_rc(sbus_rx_buf, &rc_ctrl);
 			#endif		
-			//¼ÇÂ¼Êý¾Ý½ÓÊÕÊ±¼ä
-       detect_hook(IBUS_TOE);
-			// ×¼±¸°ÑÖµ·¢¸øÉÏÎ»»ú
-      // sbus_to_usart1(sbus_rx_buf[1]);
+
+       detect_hook(RCU_TOE);     
 		}
 			
-		//reset set_data_lenght
-        //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+		//å¤ä½DMAæŽ¥æ”¶æ•°æ®é•¿åº¦
 		hdma_usart1_rx.Instance->CNDTR = SBUS_RX_BUF_NUM;
 		
-		//enable DMA
-        //Ê¹ÄÜDMA
+		//å¯ç”¨DMA
 		__HAL_DMA_ENABLE(&hdma_usart1_rx);
 
     }
@@ -271,7 +263,7 @@ void USART1_IRQHandler(void)
 void USART3_IRQHandler(void)
 {
   /* USER CODE BEGIN USART3_IRQn 0 */
-if(huart3.Instance->SR & UART_FLAG_RXNE)//½ÓÊÕµ½Êý¾Ý
+if(huart3.Instance->SR & UART_FLAG_RXNE)//ï¿½ï¿½ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½
     {
         __HAL_UART_CLEAR_PEFLAG(&huart3);				
     }
@@ -285,16 +277,16 @@ if(huart3.Instance->SR & UART_FLAG_RXNE)//½ÓÊÕµ½Êý¾Ý
         //Ê§Ð§DMA
 		__HAL_DMA_DISABLE(&hdma_usart3_rx);
 		//get receive data length, length = set_data_length - remain_length
-        //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
+        //ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý³ï¿½ï¿½ï¿½,ï¿½ï¿½ï¿½ï¿½ = ï¿½è¶¨ï¿½ï¿½ï¿½ï¿½ - Ê£ï¿½à³¤ï¿½ï¿½
 		this_time_rx_len = SBUS_RX_BUF_NUM - hdma_usart3_rx.Instance->CNDTR;
 		if(this_time_rx_len == RS485_LENGTH)
 		{
 			rs485_r(rs485_rx_buf, &rs485_t);
-			// ×¼±¸°ÑÖµ·¢¸øÉÏÎ»»ú
+			// ×¼ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½
       // sbus_to_usart1(sbus_rx_buf[1]);
 		}
 		//reset set_data_lenght
-        //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+        //ï¿½ï¿½ï¿½ï¿½ï¿½è¶¨ï¿½ï¿½ï¿½Ý³ï¿½ï¿½ï¿½
 		hdma_usart3_rx.Instance->CNDTR = SBUS_RX_BUF_NUM;
 		__HAL_DMA_ENABLE(&hdma_usart3_rx);
 	}
@@ -306,7 +298,7 @@ if(huart3.Instance->SR & UART_FLAG_RXNE)//½ÓÊÕµ½Êý¾Ý
 }
 
 
-//È¡Õýº¯Êý
+// å–æ­£æ•°ç»å¯¹å€¼
 static int16_t RC_abs(int16_t value)
 {
     if (value > 0)
@@ -319,18 +311,12 @@ static int16_t RC_abs(int16_t value)
     }
 }
 
-/**
-  * @brief          remote control protocol resolution
-  * @param[in]      sbus_buf: raw data point
-  * @param[out]     rc_ctrl: remote control data struct point
-  * @retval         none
-  */
-/**
-  * @brief          Ò£¿ØÆ÷Ð­Òé½âÎö
-  * @param[in]      sbus_buf: Ô­ÉúÊý¾ÝÖ¸Õë
-  * @param[out]     rc_ctrl: Ò£¿ØÆ÷Êý¾ÝÖ¸
-  * @retval         none
-  */
+/*
+ * @brief        é¥æŽ§å™¨æ•°æ®è§£æž
+ * @param[in]    sbus_buf: åŽŸå§‹æ•°æ®æŒ‡é’ˆ
+ * @param[out]   rc_ctrl: é¥æŽ§å™¨æ•°æ®æŒ‡é’ˆ
+ * @retval       _IBUS ä¸ºå®å®šä¹‰ï¼Œéœ€æ‰‹åŠ¨æ›´æ”¹æ•°å€¼ä»¥ åˆ‡æ¢è§£æžåè®®    
+*/
 #ifdef _IBUS
 static void ibus_to_rc(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl)
 {
@@ -403,7 +389,7 @@ static void ibus_to_rc(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl)
 }
 #else 
 
-//SBUSÐ­Òé½âÎö
+//  SBUSåè®®è§£æž
 static void sbus_to_rc(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl)
 {
     if(rc_ctrl == NULL || sbus_buf == NULL)
@@ -463,7 +449,7 @@ void RS485_SendByte(char* SendData)
 } 
 
 
-//RadioLinkT12DÒ£¿ØÆ÷SBUSÐ­Òé½âÎö
+//RadioLinkT12D SBUSåè®®
 static void sbus_to_rc_T12D(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl)
 {
     if (sbus_buf == NULL || rc_ctrl == NULL)
@@ -472,7 +458,7 @@ static void sbus_to_rc_T12D(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl
     }
 		if(sbus_buf[0] != 0x0f || sbus_buf[23] != 0x00) return;
 		
-		//SBUSÍ¨µÀÐ­Òé½âÎö
+		//SBUSÍ¨ï¿½ï¿½Ð­ï¿½ï¿½ï¿½ï¿½ï¿½
 		rc_ctrl->rc.ch[0] = ((int16_t)sbus_buf[1] >> 0 | ((int16_t)sbus_buf[2] << 8 )) & 0x07FF;  															 //!< Channel 1
 		rc_ctrl->rc.ch[1] = ((int16_t)sbus_buf[2] >> 3 | ((int16_t)sbus_buf[3] << 5 )) & 0x07FF; 																 //!< Channel 2
 		rc_ctrl->rc.ch[2] =	((int16_t)sbus_buf[3] >> 6 | ((int16_t)sbus_buf[4] << 2 ) | (int16_t)sbus_buf[5] << 10 ) & 0x07FF; 	 //!< Channel 3
@@ -491,13 +477,13 @@ static void sbus_to_rc_T12D(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl
 		
 		
 		
-		//Ò¡¸ËÔ­Ê¼Öµ×ª»» Ò¡¸ËÐ¡Öµ----£¨-1000£©£»Ò¡¸ËÖÐÖµ----£¨0£©£»Ò¡¸Ë´óÖµ----£¨1000£©
+		//Ò¡ï¿½ï¿½Ô­Ê¼Öµ×ªï¿½ï¿½ Ò¡ï¿½ï¿½Ð¡Öµ----ï¿½ï¿½-1000ï¿½ï¿½ï¿½ï¿½Ò¡ï¿½ï¿½ï¿½ï¿½Öµ----ï¿½ï¿½0ï¿½ï¿½ï¿½ï¿½Ò¡ï¿½Ë´ï¿½Öµ----ï¿½ï¿½1000ï¿½ï¿½
     rc_ctrl->rc.ch[0] = (float)(rc_ctrl->rc.ch[0]-T12D_RC_CH_VALUE_OFFSET)/666.0f*1000;
     rc_ctrl->rc.ch[1] = (float)(rc_ctrl->rc.ch[1]-T12D_RC_CH_VALUE_OFFSET)/666.0f*1000;
     rc_ctrl->rc.ch[2] = (float)(rc_ctrl->rc.ch[2]-T12D_RC_CH_VALUE_OFFSET)/666.0f*1000;
     rc_ctrl->rc.ch[3] = (float)(rc_ctrl->rc.ch[3]-T12D_RC_CH_VALUE_OFFSET)/666.0f*1000;
 		
-		//ÐýÅ¥Ô­Ê¼Öµ×ª»» ÐýÅ¥Ð¡Öµ----£¨0£©£»ÐýÅ¥´óÖµ----£¨1000£©
+		//ï¿½ï¿½Å¥Ô­Ê¼Öµ×ªï¿½ï¿½ ï¿½ï¿½Å¥Ð¡Öµ----ï¿½ï¿½0ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å¥ï¿½ï¿½Öµ----ï¿½ï¿½1000ï¿½ï¿½
 		rc_ctrl->rc.var[0] = (float)(rc_ctrl->rc.var[0]-T12D_RC_CH_VALUE_MIN)/1333.0f*1000;
     rc_ctrl->rc.var[1] = (float)(rc_ctrl->rc.var[1]-T12D_RC_CH_VALUE_MIN)/1333.0f*1000;
 		rc_ctrl->rc.var[2] = (float)(rc_ctrl->rc.var[2]-T12D_RC_CH_VALUE_MIN)/1333.0f*1000;
@@ -510,7 +496,7 @@ static void sbus_to_rc_T12D(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl
 		
 		*/
 		
-		//²¦¸Ë¿ª¹ØÔ­Ê¼Öµ×ª»»
+		//ï¿½ï¿½ï¿½Ë¿ï¿½ï¿½ï¿½Ô­Ê¼Öµ×ªï¿½ï¿½
 		if(rc_ctrl->rc.s[0] == T12D_RC_CH_VALUE_MAX)
 				rc_ctrl->rc.s[0] = RC_SW_DOWN;
 		else if(rc_ctrl->rc.s[0] == T12D_RC_CH_VALUE_MIN)
@@ -539,7 +525,7 @@ static void sbus_to_rc_T12D(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl
 		else if(rc_ctrl->rc.s[3] == T12D_RC_CH_VALUE_OFFSET)
 				rc_ctrl->rc.s[3] = RC_SW_MID;
 		
-		//Ò¡¸ËÖµÏû¶¶´¦Àí
+		//Ò¡ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		if(RC_abs(rc_ctrl->rc.ch[0]) < 10)
 			rc_ctrl->rc.ch[0] = 0;
 		if(RC_abs(rc_ctrl->rc.ch[1]) < 10)

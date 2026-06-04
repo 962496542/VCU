@@ -3,18 +3,18 @@
   * @file       detect_task.c/h
   * @brief      detect error task, judged by receiving data time. provide detect
                 hook function, error exist function.
-  *             ¼ì²â´íÎóÈÎÎñ£¬ Í¨¹ı½ÓÊÕÊı¾İÊ±¼äÀ´ÅĞ¶Ï.Ìá¹© ¼ì²â¹³×Óº¯Êı,´íÎó´æÔÚº¯Êı.
+  *             ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Í¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¶ï¿½.ï¿½á¹© ï¿½ï¿½â¹³ï¿½Óºï¿½ï¿½ï¿½,ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Úºï¿½ï¿½ï¿½.
   * @note       
   * @history
   *  Version    Date            Author          Modification
-  *  V1.0.0     Aug-30-2022     ¿µÎÖÈğ           1. done
+  *  V1.0.0     Aug-30-2022     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½           1. done
   *
   @verbatim
   ==============================================================================
 
   ==============================================================================
   @endverbatim
-  ****************************(C) COPYRIGHT 2022 ¿µÎÖÈğ****************************
+  ****************************(C) COPYRIGHT 2022 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½****************************
   */
 
 
@@ -28,15 +28,25 @@
 #define DETECT_CONTROL_TIME 15
 
 
-//´íÎóÂëÒÔ¼°¶ÔÓ¦Éè±¸Ë³Ğò
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½Ó¦ï¿½è±¸Ë³ï¿½ï¿½
 enum errorList
 {
-    IBUS_TOE = 0,
+    RCU_TOE = 0,
     CHASSIS_MOTOR1_Dri_TOE,
     CHASSIS_MOTOR2_Dri_TOE,
     CHASSIS_MOTOR1_Str_TOE,
     CHASSIS_MOTOR2_Str_TOE,
     CHASSIS_MOTOR1_Bra_TOE,
+
+    MOTOR_DRIVE_1_TOE,        // é©±åŠ¨ç”µæœºå‰
+		MOTOR_DRIVE_2_TOE,				// é©±åŠ¨ç”µæœºå
+    MOTOR_STEERING1_TOE,      // è½¬å‘ç”µæœº
+    MOTOR_BRAKE1_TOE,         // åˆ¶åŠ¨ç”µæœº
+    BATTERY_STARTER_TOE,      // å¯åŠ¨ç”µæ± 	
+		BATTERY_POWER1_TOE,        // åŠ¨åŠ›ç”µæ± 	
+		BATTERY_POWER2_TOE,        // åŠ¨åŠ›ç”µæ± 	
+    RELAY_CAN_TOE,            // CANç»§ç”µå™¨è¾“å…¥å£	
+    ADCU_TOE,                 // çº¿æ§æ¨¡å¼
 
 	
 //    YAW_GIMBAL_MOTOR_TOE,
@@ -80,7 +90,7 @@ typedef __packed struct
   * @retval         none
   */
 /**
-  * @brief          ¼ì²âÈÎÎñ
+  * @brief          ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   * @param[in]      pvParameters: NULL
   * @retval         none
   */
@@ -92,9 +102,9 @@ extern void detect_task(void const *pvParameters);
   * @retval         true (eror) or false (no error)
   */
 /**
-  * @brief          »ñÈ¡Éè±¸¶ÔÓ¦µÄ´íÎó×´Ì¬
-  * @param[in]      toe:Éè±¸Ä¿Â¼
-  * @retval         true(´íÎó) »òÕßfalse(Ã»´íÎó)
+  * @brief          ï¿½ï¿½È¡ï¿½è±¸ï¿½ï¿½Ó¦ï¿½Ä´ï¿½ï¿½ï¿½×´Ì¬
+  * @param[in]      toe:ï¿½è±¸Ä¿Â¼
+  * @retval         true(ï¿½ï¿½ï¿½ï¿½) ï¿½ï¿½ï¿½ï¿½false(Ã»ï¿½ï¿½ï¿½ï¿½)
   */
 extern unsigned char toe_is_error(uint8_t err);
 
@@ -104,8 +114,8 @@ extern unsigned char toe_is_error(uint8_t err);
   * @retval         none
   */
 /**
-  * @brief          ¼ÇÂ¼Ê±¼ä
-  * @param[in]      toe:Éè±¸Ä¿Â¼
+  * @brief          ï¿½ï¿½Â¼Ê±ï¿½ï¿½
+  * @param[in]      toe:ï¿½è±¸Ä¿Â¼
   * @retval         none
   */
 extern void detect_hook(uint8_t toe);
@@ -116,9 +126,9 @@ extern void detect_hook(uint8_t toe);
   * @retval         the point of error_list
   */
 /**
-  * @brief          µÃµ½´íÎóÁĞ±í
+  * @brief          ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ±ï¿½
   * @param[in]      none
-  * @retval         error_listµÄÖ¸Õë
+  * @retval         error_listï¿½ï¿½Ö¸ï¿½ï¿½
   */
 extern const error_t *get_error_list_point(void);
 

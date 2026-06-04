@@ -52,6 +52,7 @@ osThreadId detectHandle;
 osThreadId DebugHandle;
 osThreadId HMIHandle;
 osTimerId Cycle_SHandle;
+osThreadId FEEDBACKHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -63,6 +64,7 @@ void detect_task(void const * argument);
 void Debug_task(void const * argument);
 void HMI_task(void const * argument);
 void Cycle__sCallback(void const * argument);
+void feedback_task(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -146,6 +148,10 @@ void MX_FREERTOS_Init(void) {
   osThreadDef(HMI, HMI_task, osPriorityNormal, 0, 256);
   HMIHandle = osThreadCreate(osThread(HMI), NULL);
 
+  /* definition and creation of FEEDBACK */
+  osThreadDef(FEEDBACK, feedback_task, osPriorityNormal, 0, 128);
+  FEEDBACKHandle = osThreadCreate(osThread(FEEDBACK), NULL);
+
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
@@ -223,6 +229,25 @@ __weak void HMI_task(void const * argument)
   }
   /* USER CODE END HMI_task */
 }
+
+/* USER CODE BEGIN Header_feedback_task */
+/**
+* @brief Function implementing the FEEDBACK thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_feedback_task */
+__weak void feedback_task(void const * argument)
+{
+  /* USER CODE BEGIN feedback_task */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END feedback_task */
+}
+
 
 /* Cycle__sCallback function */
 void Cycle__sCallback(void const * argument)

@@ -1,41 +1,19 @@
-/**
-  ****************************(C) COPYRIGHT 2019 DJI****************************
-  * @file       can_receive.c/h
-  * @brief      there is CAN interrupt function  to receive motor data,
-  *             and CAN send function to send motor current to control motor.
-  *             ÕâÀïÊÇCANÖÐ¶Ï½ÓÊÕº¯Êý£¬½ÓÊÕµç»úÊý¾Ý,CAN·¢ËÍº¯Êý·¢ËÍµç»úµçÁ÷¿ØÖÆµç»ú.
-  * @note       
-  * @history
-  *  Version    Date            Author          Modification
-  *  V1.0.0     Dec-26-2018     RM              1. done
-  *  V1.1.0     Nov-11-2019     RM              1. support hal lib
-  *
-  @verbatim
-  ==============================================================================
-
-  ==============================================================================
-  @endverbatim
-  ****************************(C) COPYRIGHT 2019 DJI****************************
-  */
-
 #include "CAN_receive.h"
 #include "cmsis_os.h"
-#include "main.h"
-#include "detect_task.h"
-#include "remote_control.h"
 #include "chassis_task.h"
-#include "ANO_DT.h"
+#include "ANO_DT.h"  
+#include "remote_control.h"  
 
 extern CAN_HandleTypeDef hcan1;
 extern CAN_HandleTypeDef hcan2;
 
-/*
-motor data,  µç»úÊý¾Ý, 0:Çý¶¯µç»ú,°²½ÝÄÜ 1:Çý¶¯µç»ú,°²½ÝÄÜ  2:×ªÏòµç»ú ¹«Â· 3:×ªÏòµç»ú ¹«Â· 4:ÖÆ¶¯µç»ú ¹«Â·*/
-
 static motor_measure_t motor_chassis[NAME_LIST_LENGHT];
 //motor data read
-extern RC_ctrl_t rc_ctrl;;
-extern chassis_move_t chassis_move;
+extern RC_ctrl_t rc_ctrl;
+extern Chassis_Move chassis_move;
+
+VCU_Status vcu_status_data;  
+VCU_Info vcu_info_data;     
 
 static RCU_ctrl_t rcu_ctrl;
 static CAN_TxHeaderTypeDef  chassis_tx_message;
@@ -48,8 +26,8 @@ static uint8_t Streer_Rx[8] = {0};
   * @retval         none
   */
 /**
-  * @brief          hal¿âCAN»Øµ÷º¯Êý,½ÓÊÕµç»úÊý¾Ý
-  * @param[in]      hcan:CAN¾ä±úÖ¸Õë
+  * @brief          halï¿½ï¿½CANï¿½Øµï¿½ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+  * @param[in]      hcan:CANï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @retval         none
   */
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
@@ -407,8 +385,8 @@ void send_chassis_fb_1()
     chassis_tx_message.RTR = CAN_RTR_DATA;
     chassis_tx_message.DLC = 0x08;
 	
-	  chassis_can_send_data[0] = chassis_move.SW_num;
-	  chassis_can_send_data[1] = chassis_move.chaiss_MODE;
+	  chassis_can_send_data[0] = chassis_move.Switch_num;
+	  chassis_can_send_data[1] = chassis_move.chaiss_Mode;
     chassis_can_send_data[2] = 0;
 	  
 	if(toe_is_error(CHASSIS_MOTOR1_Dri_TOE))
@@ -464,9 +442,9 @@ void send_chassis_fb_2()
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»Ø°²½ÝÄÜÇý¶¯µç»ú1 Êý¾ÝÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½Ø°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1 ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊý¾ÝÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 const motor_measure_t *get_drive_motor_1_measure_point(void)
 {
@@ -480,9 +458,9 @@ const motor_measure_t *get_drive_motor_1_measure_point(void)
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»Ø°²½ÝÄÜÇý¶¯µç»ú2 Êý¾ÝÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½Ø°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½2 ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊý¾ÝÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 const motor_measure_t *get_drive_motor_2_measure_point(void)
 {
@@ -496,9 +474,9 @@ const motor_measure_t *get_drive_motor_2_measure_point(void)
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»ØÖÐ¹ú¹«Â·×ªÏòµç»ú1Êý¾ÝÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½ï¿½ï¿½Ð¹ï¿½ï¿½ï¿½Â·×ªï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊý¾ÝÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 const motor_measure_t *get_steering_motor_1_measure_point(void)
 {
@@ -511,9 +489,9 @@ const motor_measure_t *get_steering_motor_1_measure_point(void)
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»ØÖÐ¹ú¹«Â·×ªÏòµç»ú2Êý¾ÝÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½ï¿½ï¿½Ð¹ï¿½ï¿½ï¿½Â·×ªï¿½ï¿½ï¿½ï¿½2ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊý¾ÝÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 const motor_measure_t *get_steering_motor_2_measure_point(void)
 {
@@ -526,9 +504,9 @@ const motor_measure_t *get_steering_motor_2_measure_point(void)
   * @retval         motor data point
   */
 /**
-  * @brief          ·µ»ØÖÐ¹ú¹«Â·ÖÆ¶¯µç»úÊý¾ÝÖ¸Õë
+  * @brief          ï¿½ï¿½ï¿½ï¿½ï¿½Ð¹ï¿½ï¿½ï¿½Â·ï¿½Æ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   * @param[in]      none
-  * @retval         µç»úÊý¾ÝÖ¸Õë
+  * @retval         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
   */
 const motor_measure_t *get_brake_motor_measure_point(void)
 {

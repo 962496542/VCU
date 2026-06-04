@@ -1,19 +1,19 @@
 /**
   ****************************(C) COPYRIGHT 2016 DJI****************************
   * @file       Debug_task.c/h
-  * @brief      µ÷ÊÔÈÎÎñ£¬Ö÷ÒªÍ¨¹ýuart2·¢ËÍÔËÐÐÊý¾Ý¸øÉÏÎ»»ú
+  * @brief      ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÒªÍ¨ï¿½ï¿½uart2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¸ï¿½ï¿½ï¿½Î»ï¿½ï¿½
 	*
   * @note       
   * @history
   *  Version    Date            Author          Modification
-  *  V1.0.0     Aug-24-2022     ¿µÎÖÈð           1. done
+  *  V1.0.0     Aug-24-2022     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½           1. done
   *
   @verbatim
   ==============================================================================
 
   ==============================================================================
   @endverbatim
-  ****************************(C) COPYRIGHT 2022 ¿µÎÖÈð****************************
+  ****************************(C) COPYRIGHT 2022 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½****************************
   */
 #include "Debug_task.h"
 #include "cmsis_os.h"
@@ -27,52 +27,52 @@
 extern host_computer_debugg hc_debugg;
 const RC_ctrl_t *chassis_RC;
 
-const chassis_move_t *Chassis_move;
+const Chassis_Move *Chassis_move;
 
 /**
   * @brief          Remote control data collection
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 /**
-  * @brief          Ò£¿ØÆ÷Êý¾ÝÊÕ¼¯
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @brief          Ò£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 static void RC_Debugg_fun(host_computer_debugg* hc_debugg);
 
 /**
   * @brief          PC data collection
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 /**
-  * @brief          ÉÏÎ»»úÊý¾ÝÊÕ¼¯
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @brief          ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 static void PC_Debugg_fun(host_computer_debugg* hc_debugg);
 
 /**
   * @brief          Vehicle status data collection
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 /**
-  * @brief          Õû³µ×´Ì¬Êý¾ÝÊÕ¼¯
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @brief          ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
-static void VehSta_Debugg_fun(host_computer_debugg* hc_debugg,const chassis_move_t* chassis_state_init);
+static void VehSta_Debugg_fun(host_computer_debugg* hc_debugg,const Chassis_Move* chassis_state_init);
 
 /**
   * @brief          Control data in real time
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 /**
-  * @brief          ÊµÊ±¿ØÖÆÊý¾Ý
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @brief          ÊµÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 static void RT_Debugg_fun(host_computer_debugg* hc_debugg);
@@ -87,8 +87,8 @@ uint32_t time1,time2;
   * @retval         none
   */
 /**
-  * @brief          Ê¹µÃ·äÃùÆ÷Ïì
-  * @param[in]      num:ÏìÉù´ÎÊý
+  * @brief          Ê¹ï¿½Ã·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+  * @param[in]      num:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   * @retval         none
   */
 void buzzer_warn_error(uint8_t num)
@@ -147,10 +147,10 @@ void Debug_task(void const * argument)
 //		HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
 //		osDelay(500);
 //		
-//		{  //Èí¸´Î»
-//     __disable_irq();  // ¹Ø±Õ×ÜÖÐ¶Ï		
+//		{  //ï¿½ï¿½ï¿½ï¿½Î»
+//     __disable_irq();  // ï¿½Ø±ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½		
 //			for(uint32_t t=0;t<1000000;t++);
-//			HAL_NVIC_SystemReset();//Èí¸´Î»
+//			HAL_NVIC_SystemReset();//ï¿½ï¿½ï¿½ï¿½Î»
 //		}
 //		static uint16_t ii = 1;
 //		buzzer_warn_error(ii);
@@ -166,12 +166,12 @@ void Debug_task(void const * argument)
 
 /**
   * @brief          Remote control data collection
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 /**
-  * @brief          Ò£¿ØÆ÷Êý¾ÝÊÕ¼¯
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @brief          Ò£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 static void RC_Debugg_fun(host_computer_debugg* hc_debugg)
@@ -193,12 +193,12 @@ static void RC_Debugg_fun(host_computer_debugg* hc_debugg)
 
 /**
   * @brief          PC data collection
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 /**
-  * @brief          ÉÏÎ»»úÊý¾ÝÊÕ¼¯
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @brief          ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 static void PC_Debugg_fun(host_computer_debugg* hc_debugg)
@@ -215,15 +215,15 @@ static void PC_Debugg_fun(host_computer_debugg* hc_debugg)
 
 /**
   * @brief          Vehicle status data collection
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 /**
-  * @brief          Õû³µ×´Ì¬Êý¾ÝÊÕ¼¯
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @brief          ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
-static void VehSta_Debugg_fun(host_computer_debugg* hc_debugg,const chassis_move_t* chassis_state_init)
+static void VehSta_Debugg_fun(host_computer_debugg* hc_debugg,const Chassis_Move* chassis_state_init)
 {
 		hc_debugg->vehicle_status.rpm = chassis_state_init->motor_chassis[0].chassis_motor_measure->speed_rpm;
 		hc_debugg->vehicle_status.steering = chassis_state_init->motor_chassis[2].chassis_motor_measure->angle;
@@ -240,12 +240,12 @@ static void VehSta_Debugg_fun(host_computer_debugg* hc_debugg,const chassis_move
 
 /**
   * @brief          Control data in real time
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 /**
-  * @brief          ÊµÊ±¿ØÖÆÊý¾Ý
-  * @param[out]     hc_debugg:"host_computer_debugg"±äÁ¿Ö¸Õë.
+  * @brief          ÊµÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+  * @param[out]     hc_debugg:"host_computer_debugg"ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½.
   * @retval         none
   */
 static void RT_Debugg_fun(host_computer_debugg* hc_debugg)
